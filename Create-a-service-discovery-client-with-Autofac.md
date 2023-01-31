@@ -6,7 +6,6 @@ My recomendation is to use your own version of a "DeviceClient" that would make 
 Although, as I said, is not the recomended approach, the easiest module you could create is like the following:
 
 `
-
 // usings:
 using Autofac;
 using Dilan.GrpcServiceDiscovery.Grpc;
@@ -27,7 +26,6 @@ using Dilan.GrpcServiceDiscovery.Grpc;
             builder.RegisterType<ServiceDiscoveryClient>().SingleInstance();
         }
     }
-
 
 `
 
