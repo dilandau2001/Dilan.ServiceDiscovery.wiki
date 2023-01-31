@@ -7,6 +7,7 @@ Although, as I said, is not the recomended approach, the easiest module you coul
 
 `
 
+
 using Autofac;
 using Dilan.GrpcServiceDiscovery.Grpc;
 
