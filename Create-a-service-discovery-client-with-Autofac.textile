@@ -5,10 +5,9 @@ My recomendation is to use your own version of a "DeviceClient" that would make 
 
 Although, as I said, is not the recomended approach, the easiest module you could create is like the following:
 
+<pre><code>
 using Autofac;
 using Dilan.GrpcServiceDiscovery.Grpc;
-
-`
 
     public class DiscoveryModule : Module
     {
@@ -24,14 +23,21 @@ using Dilan.GrpcServiceDiscovery.Grpc;
             builder.RegisterType<ServiceDiscoveryClient>().SingleInstance();
         }
     }
+</code></pre>
 
+You can inject more implementations of IMetadataProvider, build on your own. Those will be loaded by the client in order to publish new metatadata topics to the registrar server. Providers are called on a time basis configured in the server side so dont make too heavy logic for metadata providers. The default one will send process name, cpu and private memory used.
 
-`
+You will probably want to modify default values of ClientConfigurationOptions before injecting it. In that case you will register it as an instance like:
 
-You can inject more implementations of IMetadataProvider, build on your own. Those will be loaded by the client in order to publich new metatadata topics to the registrar server. Providers are called on a time basis configured in the server side so dont make too heavy logic for metadata providers. The default one will send process name, cpu and private memory used.
+<pre><code>
+// Create options.
+ClientConfigurationOptions myOptions = new ClientConfigurationOptions();
 
-You will probably want to modify default values of ClientConfigurationOptions before injecting it. In that case you will register like:
-builder.RegisterInstance();
+// Set option values as desired
+
+// Register the instance
+builder.RegisterInstance(myOptions).SingleInstance();
+</code></pre>
 
 You can also modify options after it is created and before calling start. You would do all this logic in your own implementation of the client.
 
