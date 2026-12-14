@@ -74,9 +74,9 @@ Any machine that reaches the gRPC port can register and search. Only for tests o
 
 ![A person with user and password sees the web, and another without them only the login page](images/web-login.svg)
 
-Initial value: `off`
+Initial value: `asked the first time`
 
-One user and password for the web. Changing them closes the other open sessions. **Remove the login** leaves the web visible to everybody. The manual of the web is always public.
+One user and password for the web. The first visit asks to create it, or to continue without login. Changing them closes the other open sessions. **Remove the login** leaves the web visible to everybody. The manual of the web is always public.
 
 ### Unlock code
 
@@ -248,7 +248,7 @@ Without encryption. While HTTPS is enabled it only sends the browser there.
 
 ![With TLS a spy on the network sees nothing, and without it the spy reads the data and the key](images/encrypt-grpc-with-tls.svg)
 
-Initial value: `on`
+Initial value: `on if there is a certificate in the first start`
 
 Protects the registrations and the api key. The services must use the same value in `UseSecureConnection` and trust the certificate.
 
@@ -258,7 +258,7 @@ Protects the registrations and the api key. The services must use the same value
 
 Initial value: `selected`
 
-For Windows servers. The certificate is installed in the Personal store of the server user or of the machine, with its private key.
+For Windows servers. The certificate is installed in the Personal store of the server user or of the machine, with its private key. If there is none, the server uses one created by itself: it is enough to start, but browsers show a warning and the services reject it.
 
 ### Certificate name or thumbprint
 
@@ -272,7 +272,7 @@ Which certificate of the store to use. The name should be the one the services u
 
 ![The server reads the certificate from a pfx file](images/certificate-a-pfx-file.svg)
 
-For Linux, Docker, or when you prefer a file. It contains the certificate and its private key: keep it out of the source code.
+For Linux, Docker, or when you prefer a file. **Upload a pfx** sends it from your machine and keeps it in the server, with the settings. It contains the certificate and its private key: keep it out of the source code.
 
 ### Path of the pfx
 
@@ -280,13 +280,13 @@ For Linux, Docker, or when you prefer a file. It contains the certificate and it
 
 Initial value: `dilan.serviceDiscovery.pfx`
 
-A path of the server machine, not of yours. The user that runs the server must be able to read the file.
+Only if the file is already in the server. A path of the server machine, not of yours. The user that runs the server must be able to read the file.
 
 ### Password of the pfx
 
 ![The password opens the pfx file to take the private key](images/password-of-the-pfx.svg)
 
-The one written when the file was created. Leave it empty to keep the current one.
+The one written when the file was created. If you do not change the file, leave it empty to keep the current one.
 
 ### Restore configuration values
 

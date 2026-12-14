@@ -12,8 +12,8 @@ Service discovery for .NET, based on gRPC. Services register in a server, and wh
 ## The server
 
 Download it from the [releases](https://github.com/dilandau2001/Dilan.ServiceDiscovery/releases), or run it with Docker following
-the [step by step guide](https://github.com/dilandau2001/Dilan.ServiceDiscovery/blob/master/HowToDocker.md). It needs the ASP.NET Core 10 runtime and a
-[certificate](Options#ports-tls-and-certificate).
+the [step by step guide](https://github.com/dilandau2001/Dilan.ServiceDiscovery/blob/master/HowToDocker.md). It needs the ASP.NET Core 10 runtime.
+The first time, the web asks you to create the user. The rest is configured there, also the [certificate](Options#ports-tls-and-certificate).
 
 | Address | For |
 |---|---|
